@@ -16,7 +16,7 @@ A compact and intuitive Home Assistant card for controlling roller shutters, bli
 - **Customizable**: Hide controls you don't need
 
 **Available on HACS** — Easy 1-click installation from Home Assistant!
-
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Using Marketplace (2026.11+) or HACS (Recommended) ⭐
@@ -59,7 +59,7 @@ In **edit mode**, search for **"Roller Shutter Controller"** in the custom cards
 type: custom:shutter-new
 entity: cover.living_room_blinds
 ```
-
+<!-- ha-marketplace:exclude-end -->
 ## Configuration
 
 ### Required
