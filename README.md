@@ -14,9 +14,9 @@ A compact and intuitive Home Assistant card for controlling roller shutters, bli
 - **Real-Time Updates**: Instantly reflects changes from other apps or automations
 - **Motion Indicators**: Shows when shutters are opening/closing
 - **Customizable**: Hide controls you don't need
-
-**Available on HACS** — Easy 1-click installation from Home Assistant!
 <!-- ha-marketplace:exclude-start -->
+**Available on HACS** — Easy 1-click installation from Home Assistant!
+
 ## Installation
 
 ### Using Marketplace (2026.11+) or HACS (Recommended) ⭐
