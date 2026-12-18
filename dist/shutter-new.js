@@ -316,6 +316,7 @@ class ShutterNew extends HTMLElement {
           border-radius: 6px;
           overflow: hidden;
           flex-shrink: 0;
+          cursor: pointer;
         }
 
         /* Top part: The roll-up caisson (where slats collect when opened) */
@@ -597,6 +598,7 @@ class ShutterNew extends HTMLElement {
     const endDragHandler = () => {
       if (this._isDragging) {
         this._isDragging = false;           // Stop accepting drag updates
+        this._dragEndedAt = Date.now();     // Used to ignore the click fired right after a drag
         const overlay = this.shadowRoot.getElementById('overlay');
         if (overlay) overlay.classList.remove('active');  // Hide motion overlay
 
@@ -607,6 +609,21 @@ class ShutterNew extends HTMLElement {
 
     document.addEventListener('mouseup', endDragHandler);
     document.addEventListener('touchend', endDragHandler);
+
+    /* ===== SHUTTER CLICK -> MORE-INFO ===== */
+    /* A click anywhere in the shutter box (not the grab handle, not the end of a drag) opens more-info */
+    const shutterBox = this.shadowRoot.querySelector('.shutter-container');
+    if (shutterBox) {
+      shutterBox.addEventListener('click', (e) => {
+        if (e.target.closest('#handle')) return;
+        if (Date.now() - (this._dragEndedAt || 0) < 300) return;
+        this.dispatchEvent(new CustomEvent('hass-more-info', {
+          bubbles: true,
+          composed: true,
+          detail: { entityId: this._config.entity }
+        }));
+      });
+    }
   }
 
   /**
