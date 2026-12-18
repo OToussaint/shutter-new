@@ -14,16 +14,16 @@ A compact and intuitive Home Assistant card for controlling roller shutters, bli
 - **Real-Time Updates**: Instantly reflects changes from other apps or automations
 - **Motion Indicators**: Shows when shutters are opening/closing
 - **Customizable**: Hide controls you don't need
-
+<!-- ha-marketplace:exclude-start -->
 **Available on HACS** — Easy 1-click installation from Home Assistant!
 
 ## Installation
 
-### Using HACS (Recommended) ⭐
+### Using Marketplace (2026.11+) or HACS (Recommended) ⭐
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=OToussaint&repository=shutter-new&category=plugin)
 
-1. Open **HACS** in Home Assistant
+1. Open **Marketplace** (_Settings > Marketplace_) or **HACS** in Home Assistant
 2. Search for **"Roller Shutter Controller"**
 3. Click **Install**
 4. The card will appear in your Lovelace card picker
@@ -59,7 +59,7 @@ In **edit mode**, search for **"Roller Shutter Controller"** in the custom cards
 type: custom:shutter-new
 entity: cover.living_room_blinds
 ```
-
+<!-- ha-marketplace:exclude-end -->
 ## Configuration
 
 ### Required
